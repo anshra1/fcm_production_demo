@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// Production-safe defaults: deny everything, then explicitly allow.
+//
+// Threat model for an FCM-only app:
+//  - device_tokens: users must only be able to write their OWN tokens.
+//    A leak here lets an attacker spoof another user's device.
+//  - notifications: write access lets you spam users. Restrict to admin
+//    SDK only (which bypasses these rules), or callable functions.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Tokens — users can write only their own (matched on userId field).
+    match /device_tokens/{tokenId} {
+      allow read: if request.auth != null
+        && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.userId;
+      allow update: if request.auth != null
+        && request.auth.uid == resource.data.userId
+        && request.resource.data.userId == resource.data.userId; // Can't change owner.
+      allow delete: if request.auth != null
+        && request.auth.uid == resource.data.userId;
+    }
+
+    // Unread counters: read-only from clients (so the UI can show a live
+    // count without invoking the callable), writes only from Admin SDK.
+    match /user_unread_counts/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if false;
+    }
+
+    // Notifications:
+    // PRODUCTION: clients NEVER write here. Admin SDK / privileged backend only.
+    // DEMO: we allow authenticated users to write notifications targeted at
+    //       themselves (so the Send-Test screen works without an admin tool).
+    //       Topic broadcasts are blocked from clients to prevent spam.
+    match /notifications/{notifId} {
+      allow read: if request.auth != null
+        && resource.data.target.type == 'user'
+        && resource.data.target.value == request.auth.uid;
+
+      allow create: if request.auth != null
+        && request.resource.data.target.type == 'user'
+        && request.resource.data.target.value == request.auth.uid
+        && request.resource.data.status == 'pending';
+
+      // Updates only by Cloud Function trigger (which uses Admin SDK and
+      // bypasses these rules). Direct client updates blocked.
+      allow update, delete: if false;
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "81204034500",
+    "project_id": "doctor-ca9ae",
+    "storage_bucket": "doctor-ca9ae.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:81204034500:android:3bbebdf78e79bf97c78291",
+        "android_client_info": {
+          "package_name": "com.prodlearn.fcm_production_demo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "81204034500-jps81dq5qqfp3godaci14tin3k2atcvn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCW3HMsHKc8RvjdoB1rhK6FASi9ZTKGQhY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "81204034500-jps81dq5qqfp3godaci14tin3k2atcvn.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
