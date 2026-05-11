@@ -1,7 +1,7 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 
-import '../../domain/entities/push_message.dart';
+import 'package:fcm_production_demo/features/notifications/model/push_message.dart';
 
 /// Centralized notification analytics.
 ///

@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'core/di/service_locator.dart';
 import 'core/router/app_router.dart';
-import 'presentation/blocs/notification_inbox/notification_inbox_bloc.dart';
+import 'package:fcm_production_demo/features/inbox/view_model/notification_inbox_bloc.dart';
 
 class App extends StatefulWidget {
   const App({super.key});

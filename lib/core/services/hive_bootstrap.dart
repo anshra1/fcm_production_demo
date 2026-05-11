@@ -1,7 +1,7 @@
 import 'package:hive_ce_flutter/hive_flutter.dart';
 
-import '../../data/models/push_message_hive.dart';
-import '../constants/app_constants.dart';
+import 'package:fcm_production_demo/features/notifications/model/push_message_hive.dart';
+import 'package:fcm_production_demo/core/constants/app_constants.dart';
 
 /// Idempotent Hive initializer. Safe to call from both:
 ///  1. The main isolate during app startup

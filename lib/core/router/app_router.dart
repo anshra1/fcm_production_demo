@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../domain/entities/push_message.dart';
-import '../../presentation/screens/auth/auth_screen.dart';
-import '../../presentation/screens/home/home_screen.dart';
-import '../../presentation/screens/inbox/inbox_screen.dart';
-import '../../presentation/screens/message_detail/message_detail_screen.dart';
-import '../../presentation/screens/send_test/send_test_screen.dart';
-import '../../presentation/screens/settings/settings_screen.dart';
-import '../../presentation/screens/splash/splash_screen.dart';
-import '../../presentation/screens/topics/topics_screen.dart';
+import 'package:fcm_production_demo/features/notifications/model/push_message.dart';
+import 'package:fcm_production_demo/features/auth/view/auth_screen.dart';
+import 'package:fcm_production_demo/features/home/view/home_screen.dart';
+import 'package:fcm_production_demo/features/inbox/view/inbox_screen.dart';
+import 'package:fcm_production_demo/features/inbox/view/message_detail_screen.dart';
+import 'package:fcm_production_demo/features/send_test/view/send_test_screen.dart';
+import 'package:fcm_production_demo/features/settings/view/settings_screen.dart';
+import 'package:fcm_production_demo/features/auth/view/splash_screen.dart';
+import 'package:fcm_production_demo/features/topics/view/topics_screen.dart';
 
 // Exposed so FcmService/BLoCs can push deep-link routes externally.
 final appRouterKey = GlobalKey<NavigatorState>();

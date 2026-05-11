@@ -1,6 +1,6 @@
 import 'package:hive_ce_flutter/hive_flutter.dart';
 
-import '../constants/app_constants.dart';
+import 'package:fcm_production_demo/core/constants/app_constants.dart';
 
 /// FCM provides at-least-once delivery. The same message CAN arrive twice:
 ///   - Once via background handler (terminated state)

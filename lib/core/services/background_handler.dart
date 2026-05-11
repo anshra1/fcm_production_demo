@@ -2,8 +2,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 
-import '../../domain/entities/push_message.dart';
-import '../constants/app_constants.dart';
+import 'package:fcm_production_demo/features/notifications/model/push_message.dart';
+import 'package:fcm_production_demo/core/constants/app_constants.dart';
 import 'hive_bootstrap.dart';
 
 /// Top-level entry point invoked by FCM when a message arrives while the

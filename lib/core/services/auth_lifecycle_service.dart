@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
-import '../../domain/repositories/token_repository.dart';
-import 'fcm_service.dart';
+import 'package:fcm_production_demo/features/topics/repository/token_repository.dart';
+import 'package:fcm_production_demo/features/notifications/service/fcm_service.dart';
 
 /// Wires Firebase Auth state changes to FCM token lifecycle.
 ///

@@ -3,22 +3,22 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 
-import '../../data/datasources/fcm_remote_datasource.dart';
-import '../../data/datasources/local_notification_datasource.dart';
-import '../../data/datasources/notification_local_datasource.dart';
-import '../../data/datasources/notification_sender_datasource.dart';
-import '../../data/datasources/token_backend_datasource.dart';
-import '../../data/datasources/unread_counter_datasource.dart';
-import '../../data/repositories/notification_repository_impl.dart';
-import '../../data/repositories/token_repository_impl.dart';
-import '../../domain/repositories/notification_repository.dart';
-import '../../domain/repositories/token_repository.dart';
-import '../../presentation/blocs/fcm_bootstrap/fcm_bootstrap_bloc.dart';
-import '../../presentation/blocs/notification_inbox/notification_inbox_bloc.dart';
-import '../../presentation/blocs/topic_subscription/topic_subscription_bloc.dart';
+import 'package:fcm_production_demo/features/notifications/datasource/fcm_remote_datasource.dart';
+import 'package:fcm_production_demo/features/notifications/datasource/local_notification_datasource.dart';
+import 'package:fcm_production_demo/features/notifications/datasource/notification_local_datasource.dart';
+import 'package:fcm_production_demo/features/send_test/datasource/notification_sender_datasource.dart';
+import 'package:fcm_production_demo/features/topics/datasource/token_backend_datasource.dart';
+import 'package:fcm_production_demo/features/inbox/datasource/unread_counter_datasource.dart';
+import 'package:fcm_production_demo/features/notifications/repository/notification_repository_impl.dart';
+import 'package:fcm_production_demo/features/topics/repository/token_repository_impl.dart';
+import 'package:fcm_production_demo/features/notifications/repository/notification_repository.dart';
+import 'package:fcm_production_demo/features/topics/repository/token_repository.dart';
+import 'package:fcm_production_demo/features/notifications/view_model/fcm_bootstrap_bloc.dart';
+import 'package:fcm_production_demo/features/inbox/view_model/notification_inbox_bloc.dart';
+import 'package:fcm_production_demo/features/topics/view_model/topic_subscription_bloc.dart';
 import '../services/auth_lifecycle_service.dart';
-import '../services/fcm_service.dart';
-import '../services/local_notification_service.dart';
+import 'package:fcm_production_demo/features/notifications/service/fcm_service.dart';
+import 'package:fcm_production_demo/features/notifications/service/local_notification_service.dart';
 
 final sl = GetIt.instance;
 
