@@ -32,7 +32,9 @@ class _SplashScreenState extends State<SplashScreen> {
     // sign-in (or "continue without account"), the user is back here next
     // app launch and we proceed to FCM bootstrap.
     if (auth.currentUser == null) {
-      if (mounted) context.go('/auth');
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) context.go('/auth');
+      });
       return;
     }
     final userId = auth.currentUser!.uid;

@@ -126,6 +126,7 @@ class NotificationInboxBloc
     Emitter<NotificationInboxState> emit,
   ) async {
     await _repo.clearAll();
+    
     emit(const InboxEmpty());
   }
 
